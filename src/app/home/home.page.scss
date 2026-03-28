@@ -1,27 +1,94 @@
-#container {
+:host {
+  --text-main: #0f172a;
+  --text-soft: #5b6477;
+  --line: #e5eaf2;
+}
+
+ion-toolbar {
+  --background: rgba(255, 255, 255, 0.9);
+  --border-color: transparent;
+  backdrop-filter: blur(12px);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+ion-title {
+  padding-inline: 12px;
+}
+
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.firebase-mark {
+  width: 16px;
+  height: 22px;
+  display: inline-block;
+  clip-path: polygon(50% 0%, 96% 32%, 82% 100%, 24% 78%, 8% 24%);
+  background: linear-gradient(180deg, #ffd54f 0%, #ff9800 56%, #ef6c00 100%);
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+}
+
+.home-content {
+  --background: radial-gradient(circle at 15% -20%, #dbeafe 5%, transparent 40%),
+    radial-gradient(circle at 90% 0%, #ccfbf1 8%, transparent 38%),
+    #f8fafc;
+}
+
+.home-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 22px 14px;
+}
+
+.home-card {
+  width: min(430px, 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 22px 20px;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+.home-kicker {
   margin: 0;
+  color: #0f766e;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-#container a {
-  text-decoration: none;
+.home-card strong {
+  margin-top: 6px;
+  display: block;
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.home-card p {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+}
+
+.home-card ion-button {
+  margin-top: 14px;
+  --border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-weight: 700;
+}
+
+.home-card ion-button[fill='outline'] {
+  --border-width: 1.5px;
 }

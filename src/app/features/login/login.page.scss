@@ -1,0 +1,131 @@
+:host {
+	--text-main: #0f172a;
+	--text-soft: #5b6477;
+	--line: #e5eaf2;
+}
+
+ion-toolbar {
+	--background: rgba(255, 255, 255, 0.9);
+	--border-color: transparent;
+	backdrop-filter: blur(12px);
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+ion-title {
+	padding-inline: 12px;
+}
+
+.brand-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
+	font-family: 'Sora', 'Segoe UI', sans-serif;
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+.login-content {
+	--background: radial-gradient(circle at 15% -20%, #dbeafe 5%, transparent 40%),
+		radial-gradient(circle at 90% 0%, #ccfbf1 8%, transparent 38%),
+		#f8fafc;
+}
+
+.login-shell {
+	min-height: 100%;
+	display: grid;
+	place-items: center;
+	padding: 22px 14px;
+}
+
+.login-card {
+	width: min(100%, 440px);
+	padding: 24px 20px;
+	border-radius: 22px;
+	background: linear-gradient(120deg, #ffffff 0%, #f0fdfa 100%);
+	border: 1px solid var(--line);
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.login-kicker {
+	margin: 0;
+	color: #0f766e;
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.login-card h1 {
+	margin: 6px 0 0;
+	font-family: 'Sora', 'Segoe UI', sans-serif;
+	font-size: 1.95rem;
+	line-height: 1.15;
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+.login-subtitle {
+	margin: 8px 0 18px;
+	font-size: 0.98rem;
+	color: var(--text-soft);
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.field-item {
+	--background: #ffffff;
+	--color: var(--text-main);
+	--highlight-color-focused: #0ea5a4;
+	--padding-start: 12px;
+	--inner-padding-end: 12px;
+	--border-color: transparent;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	margin-bottom: 8px;
+}
+
+.field-item ion-label {
+	color: var(--text-soft) !important;
+	font-size: 0.85rem;
+	margin-bottom: 6px;
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-weight: 600;
+}
+
+.field-item ion-input {
+	--color: var(--text-main);
+	--placeholder-color: #7d8797;
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.error-text {
+	display: block;
+	margin: 0 4px 12px;
+	font-size: 0.8rem;
+	color: #dc2626;
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.login-button {
+	margin-top: 10px;
+	--background: #155edf;
+	--background-activated: #154cbf;
+	--background-focused: #154cbf;
+	--border-radius: 12px;
+	min-height: 48px;
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+	.login-card {
+		padding: 20px 14px;
+		border-radius: 18px;
+	}
+
+	.login-card h1 {
+		font-size: 1.65rem;
+	}
+}

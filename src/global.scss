@@ -35,3 +35,62 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+.delete-product-alert {
+	--backdrop-opacity: 0.35;
+}
+
+.delete-product-alert .alert-wrapper {
+	border-radius: 20px;
+	padding: 8px 6px 4px;
+	box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+	border: 1px solid #e5eaf2;
+}
+
+.delete-product-alert .alert-head {
+	padding-bottom: 2px;
+}
+
+.delete-product-alert .alert-title {
+	font-family: 'Sora', 'Segoe UI', sans-serif;
+	font-size: 1.55rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.delete-product-alert .alert-sub-title {
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: #1e293b;
+	margin-top: 6px;
+}
+
+.delete-product-alert .alert-message {
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	color: #5b6477;
+	line-height: 1.45;
+	font-size: 0.98rem;
+	padding-top: 2px;
+}
+
+.delete-product-alert .alert-button-group {
+	padding: 8px 8px 10px;
+}
+
+.delete-product-alert .alert-button {
+	border-radius: 12px;
+	min-height: 38px;
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	text-transform: none;
+}
+
+.delete-product-alert .alert-button-role-cancel {
+	color: #334155;
+}
+
+.delete-product-alert .alert-button.alert-button-danger {
+	color: #dc2626;
+}

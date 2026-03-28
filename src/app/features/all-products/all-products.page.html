@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Todos los productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="products-content">
+  <div class="products-shell">
+    <section class="hero-card">
+      <p class="hero-kicker">Catalogo compartido</p>
+      <h1>Todos los productos registrados</h1>
+      <p class="hero-subtitle">
+        Explora {{ productService.allProducts().length }} producto(s) cargados por distintos usuarios.
+      </p>
+    </section>
+
+    <ion-list class="products-list" lines="none">
+    @for (product of productService.allProducts(); track product.id) {
+      <ion-item class="product-item">
+        <ion-thumbnail class="product-thumbnail" slot="start">
+          <img [src]="product.imageUrl" [alt]="product.name" />
+        </ion-thumbnail>
+
+        <ion-label class="product-label">
+          <h2>{{ product.name }}</h2>
+          <p class="product-description">{{ product.description }}</p>
+
+          <div class="product-meta">
+            <span class="price-chip">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+            <span class="stock-chip">Stock: {{ product.stock }}</span>
+            <span class="vertical-divider"></span>
+            <span class="user-chip">{{ product.ownerLabel || product.userId }}</span>
+          </div>
+        </ion-label>
+      </ion-item>
+    } @empty {
+      <ion-item class="empty-item">
+        <h3>Sin productos por ahora</h3>
+        <p>No hay productos registrados en este momento.</p>
+      </ion-item>
+    }
+    </ion-list>
+  </div>
+</ion-content>

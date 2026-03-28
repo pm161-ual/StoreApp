@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="details-page">
+  <section class="details-shell" *ngIf="product; else notFound">
+    <div class="details-image-wrap">
+      <img [src]="product.imageUrl" [alt]="product.name" class="product-image" />
+    </div>
+
+    <article class="details-panel">
+      <h2 class="product-title">{{ product.name }}</h2>
+      <p class="price">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</p>
+      <p class="description">{{ product.description }}</p>
+      <p class="stock">Stock disponible: {{ product.stock }}</p>
+    </article>
+  </section>
+
+  <ng-template #notFound>
+    <section class="not-found">
+      <p>No se encontro el producto.</p>
+    </section>
+  </ng-template>
+</ion-content>

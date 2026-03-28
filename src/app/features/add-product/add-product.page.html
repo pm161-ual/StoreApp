@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Añadir producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input formControlName="name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-textarea formControlName="description"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">URL Imagen</ion-label>
+      <ion-input type="url" formControlName="imageUrl"></ion-input>
+    </ion-item>
+
+    @if (productForm.get('imageUrl')?.valid) {
+      <img [src]="productForm.value.imageUrl" width="150" />
+    }
+
+    <ion-item>
+      <ion-label position="floating">Precio</ion-label>
+      <ion-input type="number" formControlName="price" inputmode="decimal"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Stock</ion-label>
+      <ion-input type="number" formControlName="stock" inputmode="numeric"></ion-input>
+    </ion-item>
+
+    <ion-button expand="full" type="submit" [disabled]="productForm.invalid">
+      Guardar producto
+    </ion-button>
+
+  </form>
+</ion-content>

@@ -1,20 +1,28 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      <div class="brand-title">
+        <span class="firebase-mark" aria-hidden="true"></span>
+        <span>Tienda Firebase</span>
+      </div>
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="home-content">
+  <div class="home-shell">
+    <section class="home-card">
+      <p class="home-kicker">Inicio</p>
+      <strong>Bienvenido</strong>
+      <p>Selecciona a donde quieres ir</p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <ion-button expand="block" size="default" (click)="goToLogin()">
+        Ir a Login
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="goToAllProducts()">
+        Ver todos los productos
+      </ion-button>
+    </section>
   </div>
 </ion-content>

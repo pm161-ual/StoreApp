@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis Productos</ion-title>
+    <ion-note slot="start" class="user-chip">{{ currentUserLabel() }}</ion-note>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goToAddProduct()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+
+      <div class="vertical-divider"></div>
+
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="products-content">
+  <div class="products-shell">
+    <section class="hero-card">
+      <p class="hero-kicker">Panel personal</p>
+      <h1>Tu inventario</h1>
+      <p class="hero-subtitle">Administra tus productos con una vista clara y elegante.</p>
+    </section>
+
+    <ion-list class="products-list" lines="none">
+    @for (product of productService.products(); track product.id) {
+      <ion-item class="product-item" button detail="true" (click)="goToProductDetails(product.id)">
+        <ion-thumbnail slot="start" class="product-thumbnail">
+          <img [src]="product.imageUrl" />
+        </ion-thumbnail>
+
+        <ion-label class="product-label">
+          <h2>{{ product.name }}</h2>
+          <p class="product-description">{{ product.description }}</p>
+
+          <div class="product-meta">
+            <span class="price-chip">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+            <span class="stock-chip">Stock: {{ product.stock }}</span>
+          </div>
+        </ion-label>
+
+        <ion-button
+          slot="end"
+          class="delete-button"
+          fill="clear"
+          color="danger"
+          aria-label="Eliminar producto"
+          (click)="$event.stopPropagation(); confirmDelete(product)"
+        >
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    } @empty {
+      <ion-item class="empty-item">
+        <ion-label>
+          <h3>Sin productos registrados</h3>
+          <p>Agrega tu primer producto para empezar a organizar tu inventario.</p>
+        </ion-label>
+      </ion-item>
+    }
+    </ion-list>
+  </div>
+</ion-content>

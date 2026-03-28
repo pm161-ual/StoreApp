@@ -1,0 +1,50 @@
+<ion-header>
+	<ion-toolbar>
+		<ion-buttons slot="start">
+			<ion-back-button defaultHref="/home"></ion-back-button>
+		</ion-buttons>
+		<ion-title>
+			<div class="brand-title">
+				<span>Login</span>
+			</div>
+		</ion-title>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content class="login-content" [fullscreen]="true">
+	<div class="login-shell">
+		<form class="login-card" [formGroup]="loginForm" (ngSubmit)="login()" autocomplete="off">
+			<p class="login-kicker">Acceso</p>
+			<h1>Iniciar sesion</h1>
+			<p class="login-subtitle">Entra para gestionar tus productos.</p>
+
+			<ion-item class="field-item" lines="none">
+				<ion-label position="stacked">Correo Electronico</ion-label>
+				<ion-input type="email" formControlName="email" autocomplete="off"></ion-input>
+			</ion-item>
+
+			<ion-text
+				class="error-text"
+				*ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+			>
+				Ingresa un correo valido.
+			</ion-text>
+
+			<ion-item class="field-item" lines="none">
+				<ion-label position="stacked">Contraseña</ion-label>
+				<ion-input type="password" formControlName="password" autocomplete="new-password"></ion-input>
+			</ion-item>
+
+			<ion-text
+				class="error-text"
+				*ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+			>
+				La contraseña debe tener al menos 6 caracteres.
+			</ion-text>
+
+			<ion-button class="login-button" expand="block" type="submit" [disabled]="loginForm.invalid">
+				Iniciar sesion
+			</ion-button>
+		</form>
+	</div>
+</ion-content>

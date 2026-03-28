@@ -1,0 +1,118 @@
+:host {
+	--page-bg: #f8fafc;
+	--shell-bg: #e3e3e3;
+	--panel-bg: #f8f8f8;
+	--text-main: #14161a;
+	--text-soft: #8e949c;
+	--line: #e5eaf2;
+}
+
+ion-toolbar {
+	--background: rgba(255, 255, 255, 0.9);
+	--border-color: transparent;
+	backdrop-filter: blur(12px);
+	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+ion-title {
+	font-family: 'Sora', 'Segoe UI', sans-serif;
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.details-page {
+	--background: radial-gradient(circle at 15% -20%, #dbeafe 5%, transparent 40%),
+		radial-gradient(circle at 90% 0%, #ccfbf1 8%, transparent 38%),
+		var(--page-bg);
+}
+
+.details-shell {
+	max-width: 1050px;
+	margin: clamp(16px, 3vw, 36px) auto;
+	padding: clamp(14px, 2vw, 28px);
+	background: var(--shell-bg);
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(16px, 2vw, 28px);
+}
+
+.details-image-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #e9ecef;
+}
+
+.product-image {
+	display: block;
+	width: 100%;
+	height: clamp(300px, 60vh, 620px);
+	object-fit: contain;
+	object-position: center;
+}
+
+.details-panel {
+	background: var(--panel-bg);
+	color: var(--text-main);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: clamp(18px, 5vw, 56px);
+}
+
+.product-title {
+	margin: 0;
+	font-size: clamp(1rem, 1.8vw, 1.3rem);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	font-weight: 600;
+}
+
+.price {
+	margin: 18px 0 14px;
+	font-size: clamp(2.4rem, 5vw, 4.2rem);
+	line-height: 1;
+	font-weight: 800;
+}
+
+.description {
+	margin: 0;
+	max-width: 38ch;
+	color: var(--text-soft);
+	line-height: 1.6;
+	font-size: clamp(0.92rem, 1.3vw, 1.04rem);
+}
+
+.stock {
+	margin: 16px 0 0;
+	font-size: 0.92rem;
+	color: #5f6670;
+	letter-spacing: 0.02em;
+}
+
+.not-found {
+	max-width: 760px;
+	margin: 28px auto;
+	background: #ffffff;
+	border: 1px solid #e4e6eb;
+	padding: 28px;
+	text-align: center;
+	color: #5f6670;
+}
+
+@media (max-width: 860px) {
+	.details-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.product-image {
+		height: 340px;
+	}
+
+	.details-panel {
+		min-height: 280px;
+	}
+}

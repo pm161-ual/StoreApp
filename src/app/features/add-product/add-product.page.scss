@@ -1,0 +1,84 @@
+:host {
+  --text-main: #0f172a;
+}
+
+ion-toolbar {
+  --background: rgba(255, 255, 255, 0.9);
+  --border-color: transparent;
+  backdrop-filter: blur(12px);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+ion-title {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Fondo general igual que Mis Productos */
+ion-content {
+  --background: radial-gradient(circle at 15% -20%, #dbeafe 5%, transparent 40%),
+    radial-gradient(circle at 90% 0%, #ccfbf1 8%, transparent 38%),
+    #f8fafc;
+}
+
+/* Contenedor principal */
+.page-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Tarjetas de inputs */
+.input-card {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Labels */
+ion-label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Inputs */
+ion-input,
+ion-textarea {
+  font-size: 1rem;
+}
+
+/* Efecto focus */
+.input-card.item-has-focus {
+  --background: #e8f0fe;
+  transition: 0.2s ease-in-out;
+}
+
+/* Imagen */
+.image-preview {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+
+  img {
+    width: 180px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  }
+}
+
+/* Botón guardar */
+.save-button {
+  --background: #007bff;
+  --background-hover: #0069d9;
+  --border-radius: 14px;
+  height: 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
